@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>键盘探险家 · 找键位练习</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>⌨️ 键盘探险家</h1>
+    <p class="subtitle">看着字母，找到它的键位，把小手放对位置</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="练习设置">
+      <div class="lessons" id="lessons" role="tablist"></div>
+      <label class="switch">
+        <input type="checkbox" id="hintToggle" checked>
+        <span>高亮目标键</span>
+      </label>
+      <button id="restartBtn" class="btn btn-ghost" type="button">重新开始</button>
+    </section>
+
+    <section class="stage" aria-live="polite">
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="target-area">
+        <span class="target" id="target">A</span>
+        <div class="upcoming" id="upcoming"></div>
+      </div>
+      <div class="finger-hint" id="fingerHint">
+        <span class="dot" id="fingerDot"></span>
+        <span id="fingerName">左小指</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="成绩">
+      <div class="stat"><span class="stat-value" id="statAcc">100%</span><span class="stat-label">准确率</span></div>
+      <div class="stat"><span class="stat-value" id="statCpm">0</span><span class="stat-label">字 / 分钟</span></div>
+      <div class="stat"><span class="stat-value" id="statStreak">0</span><span class="stat-label">连击</span></div>
+    </section>
+
+    <section class="keyboard-wrap">
+      <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <p class="note">小提示：先把输入法切到 <b>英文</b>，手指放在基准键（A S D F · J K L ;）上。</p>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="card">
+      <h2 id="resultTitle">完成啦！</h2>
+      <div class="stars" id="stars">★★★</div>
+      <p id="resultDetail"></p>
+      <div class="card-actions">
+        <button id="againBtn" class="btn" type="button">再来一次</button>
+        <button id="nextBtn" class="btn btn-primary" type="button">下一课</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
