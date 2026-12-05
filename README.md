@@ -40,5 +40,5 @@ python3 -m http.server -d . 8000
 ## CI 与部署
 
 - CI：`.github/workflows/ci.yml`，做基础静态检查（GitHub 托管 runner）。
-- 部署：GitHub Pages 对免费账户要求 **public** 仓库；目前保持 private，不发布。
+- 部署：GitHub Pages（public 仓库），推送 main 自动发布 → https://hellojun9.github.io/kids-typing/
 - 与 homelab 的关系：可以把本仓库注册到家里的 self-hosted runner 做自托管 CI；夜间 agent 也能给这个仓库做体检、开小 PR。
